@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSTM Stock Price Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>LSTM Stock Price Prediction</h1>
+        <p>Next trading day closing price estimate</p>
+    </header>
+
+    <main>
+        <section class="card search">
+            <input id="symbol" type="text" value="AAPL" placeholder="Enter stock symbol (e.g. AAPL)">
+            <button id="predictBtn">Predict</button>
+        </section>
+
+        <p id="message" class="message"></p>
+
+        <section class="grid">
+            <div class="card">
+                <h2>Prediction</h2>
+                <div class="row"><span>Last date</span><strong id="lastDate">-</strong></div>
+                <div class="row"><span>Last close</span><strong id="lastClose">-</strong></div>
+                <div class="row"><span>Predicted change</span><strong id="predChange">-</strong></div>
+                <div class="row big"><span>Predicted close</span><strong id="predClose">-</strong></div>
+                <p class="note">Predictions are estimates, not guaranteed prices.</p>
+            </div>
+
+            <div class="card">
+                <h2>Model Evaluation (Test Set)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>LSTM</th>
+                            <th>Baseline</th>
+                        </tr>
+                    </thead>
+                    <tbody id="metricsBody"></tbody>
+                </table>
+                <p class="note">Baseline = "tomorrow's price equals today's price".</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Price History (1 Year) and Prediction</h2>
+            <div id="chart"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
